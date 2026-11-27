@@ -1,0 +1,26 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Генератор паролей";
+}
+
+<h1>Генератор паролей</h1>
+
+<form method="post">
+    <label>Набор символов:</label><br>
+    <label><input asp-for="CharsetConfig.UseLower" />Использовать строчные буквы</label><br>
+    <label><input asp-for="CharsetConfig.UseUpper" />Использовать заглавные буквы</label><br>
+    <label><input asp-for="CharsetConfig.UseDigits" />Использовать цифры</label><br>
+    <label><input asp-for="CharsetConfig.UseSpecial" />Использовать специальные символы</label><br>
+    <label><input asp-for="CharsetConfig.UseSimilar" />Использовать похожие символы</label><br>
+
+    <label>Длина пароля: <input asp-for="Length" /></label><br>
+    <label>Количество паролей: <input asp-for="Count" /></label><br>
+
+    <div asp-validation-summary="All"></div>
+
+    <button>Сгенерировать</button>
+</form>
+
+<textarea rows="10" cols="60" readonly
+    style="font-family: Consolas; font-size: 16pt;">@string.Join(Environment.NewLine, Model.Passwords)</textarea>
